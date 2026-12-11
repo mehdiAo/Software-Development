@@ -1,14 +1,29 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 
-void menuStart(){
+ void menuStart(std::string& word){
     std::cout << "Welcome. I identify if a word is a Palindrome.\nPlease enter a word:\n";
-    std::string a;
-    std::cin >> a;
+    std::cin >> word;
+    for(char& c: word){
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
 }
 
+void checkPalin(const std::string& word){
+    for(int i{0}; i < word.size()/2; i++){
+        if(word[i] != word[word.size() - i -1]){
+            std::cout << "The word is not a palindrome!";
+            return;
+
+        }
+    }
+    std::cout<<"The word is a palindrome!";
+}
 
 int main() {
-    
+    std::string word;
+    menuStart(word);
+    checkPalin(word);
     return 0;
 }
